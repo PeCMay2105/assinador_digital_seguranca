@@ -40,7 +40,7 @@ class RSASignatureSystem:
     def generate_prime(bits):
         while True:
             candidate = secrets.randbits(bits)
-            candidate |= (1 << bits - 1) | 1
+            candidate |= (1 << bits - 1) | 1 ## Garante que o número é ímpar e tem o tamanho correto a partir de um bitwise or
             
             if RSASignatureSystem.miller_rabin(candidate):
                 return candidate
